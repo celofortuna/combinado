@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Combinado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#eef0f7;--tx:#1b1d2a;--mut:#6b7080;--card:rgba(255,255,255,.58);--bd:rgba(255,255,255,.8);--sh:0 10px 32px rgba(40,40,80,.12);--fill:rgba(120,120,150,.14);--bad:#ef4444;--good:#22c55e;--goal:#0ea5e9;--acc:#6366f1;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f1a;--tx:#eceefa;--mut:#9aa0b8;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.13);--sh:0 10px 32px rgba(0,0,0,.45);--fill:rgba(255,255,255,.09);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f1a;--tx:#eceefa;--mut:#9aa0b8;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.13);--sh:0 10px 32px rgba(0,0,0,.45);--fill:rgba(255,255,255,.09);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--tx);font:16px/1.4 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;
+background-image:radial-gradient(circle at 5% 0,color-mix(in srgb,var(--acc) 32%,transparent),transparent 42%),radial-gradient(circle at 100% 40%,color-mix(in srgb,var(--good) 18%,transparent),transparent 40%),radial-gradient(circle at 0 100%,color-mix(in srgb,var(--bad) 18%,transparent),transparent 45%);background-attachment:fixed}
+main{max-width:620px;margin:0 auto;padding:22px 16px 130px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.5px}h2{font-size:17px;font-weight:800;margin:0 0 10px}
+.sub{color:var(--mut);font-size:14px}.head{margin-bottom:16px}
+svg.lucide{width:20px;height:20px;stroke-width:2.2;flex:none}
+.card{background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-radius:26px;padding:16px;margin-bottom:12px}
+.item{display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .15s}.item:active{transform:scale(.98)}
+.row{display:flex;align-items:center;gap:10px}.g{flex:1;min-width:0}.sp{justify-content:space-between}
+.t{font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ring{position:relative;width:60px;height:60px;flex:none}.ring>svg{width:60px;height:60px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}.ring .tr{stroke:var(--fill)}.ring .pg{stroke:var(--c);stroke-linecap:round;transition:stroke-dashoffset .8s}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--c)}
+.av{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none}
+.btn{border:0;border-radius:16px;padding:11px 16px;font:inherit;font-weight:800;background:var(--acc);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.soft{background:var(--fill);color:var(--tx)}.btn.danger{background:var(--fill);color:var(--bad)}.btn.sm{padding:8px 12px;border-radius:14px;font-size:14px}.btn.full{width:100%}
+.seg{display:flex;background:var(--fill);border-radius:18px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:14px;padding:9px 6px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.seg button.on{background:var(--card);color:var(--tx);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stats .card{margin:0;padding:14px 8px;text-align:center}
+.stats b{display:block;font-size:30px;font-weight:800;line-height:1.1}.stats small{color:var(--mut);font-size:12px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.li:last-child{border:0;padding-bottom:0}
+.empty{text-align:center;padding:44px 20px;color:var(--mut)}.empty svg{width:44px;height:44px;margin-bottom:10px;opacity:.7}.empty p{margin-bottom:16px}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block}
+input,select{width:100%;font:inherit;color:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--fill);margin:5px 0 14px}
+input[type=color]{padding:3px;height:46px}
+.pair{display:grid;grid-template-columns:1fr 72px;gap:10px}
+.ck{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--tx);margin-bottom:14px}input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--acc)}
+.icons{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.icons button{width:44px;height:44px;border-radius:14px;border:2px solid transparent;background:var(--fill);color:var(--tx);cursor:pointer;display:grid;place-items:center}.icons button.on{border-color:var(--acc);color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin-bottom:14px}.dy{height:44px;border-radius:14px;border:2px solid transparent;background:var(--fill);color:var(--tx);font:inherit;font-weight:800;cursor:pointer}.dy.on{background:var(--good);color:#fff}.dy.miss{border-color:var(--bad)}.dy.td{border-color:var(--acc)}.dy:disabled{opacity:.4;cursor:default}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(92vw,400px);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px;border-radius:99px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);z-index:10}
+nav .ind{position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/5);pointer-events:none;transition:transform .4s cubic-bezier(.34,1.4,.64,1)}
+nav .ind::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--tx)}
+nav button{position:relative;border:0;background:none;height:52px;display:flex;align-items:center;justify-content:center;color:var(--tx);opacity:.5;cursor:pointer;transition:opacity .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+nav button span{display:none}nav button svg.lucide{width:26px;height:26px;stroke-width:2}
+nav button:active{transform:scale(.86)}nav button.on{opacity:1}nav button.on svg.lucide{stroke-width:2.8}nav button.pop svg{animation:pop .45s}
+nav button.add{opacity:1;justify-self:center;width:42px;height:42px;border-radius:14px;border:2.5px solid var(--tx);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+nav button.add:active{transform:scale(.88) rotate(90deg)}nav button.add svg.lucide{width:22px;height:22px;stroke-width:2.6}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.3) translateY(-3px)}100%{transform:scale(1)}}
+dialog{border:1px solid var(--bd);border-radius:28px;padding:20px;width:min(92vw,420px);max-height:88vh;background:var(--bg);color:var(--tx);box-shadow:var(--sh)}
+dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(5px)}
+@media(max-width:600px){dialog{margin:auto auto calc(12px + env(safe-area-inset-bottom,0px))}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.boxes{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.bx{width:18px;height:18px;border-radius:6px;background:var(--fill);display:grid;place-items:center;color:#fff}.bx.on{background:var(--goal)}.bx svg{width:12px;height:12px;stroke-width:3.2}
+.dy.on.gl{background:var(--goal)}.dy.gl svg{width:18px;height:18px;margin:auto;display:block}.btn:disabled{opacity:.55;cursor:default}
+.cong{text-align:center;border-color:var(--goal)}.cong>svg{width:48px;height:48px;color:var(--goal);animation:pop .6s}.cong h2{margin:8px 0 4px}
+@media(prefers-reduced-motion:reduce){nav button.pop svg,.cong>svg{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script>
+const K='combinado_v1',D=864e5,AVI=['smile','baby','star','heart','rocket','cat','dog','flower-2','crown','ghost'];
+const HINT={bad:'Tempo de castigo. Conta até acabar.',good:'Vale só dentro do período. Acabou o prazo, acabou a chance.',goal:'Marque cada dia cumprido, sem prazo. Se falhar, recomeça.'};
+let S={kids:[],items:[],cfg:{bad:'#ef4444',good:'#22c55e',goal:'#0ea5e9',acc:'#6366f1',nb:'Castigo',ng:'Desafio',no:'Objetivo',theme:'auto'}};
+try{const r=JSON.parse(localStorage.getItem(K)||'null');if(r)S=Object.assign(S,r,{cfg:Object.assign(S.cfg,r.cfg)})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+function migrate(){S.kids.forEach(k=>{if(!k.icon)k.icon='smile'});if(S.cfg.ng=='Objetivo')S.cfg.ng='Desafio';if(!S.v2){S.items.forEach(i=>{if(i.type=='good'&&!i.track)i.type='goal'});S.v2=1}S.items.forEach(i=>{if(i.type=='goal'&&i.streak===undefined){i.streak=Math.min(i.days,cur(i));i.last=null}});save()}
+migrate();
+const uid=()=>Math.random().toString(36).slice(2,9),$=s=>document.querySelector(s),I=n=>`<i data-lucide="${n}"></i>`;
+const paint=()=>{try{lucide.createIcons()}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tab=0,fs='active',ft='all',mm='long',selT='bad',selI='smile';
+const TABS=[['Metas','target'],['Métricas','chart-column'],['Filhos','users'],['Ajustes','settings-2']];
+const col=t=>`var(--${t})`,nm=t=>S.cfg[{bad:'nb',good:'ng',goal:'no'}[t]],ico=t=>({bad:'ban',good:'flag',goal:'target'})[t];
+const kid=id=>S.kids.find(k=>k.id==id)||{name:'?',icon:'smile',color:'#888'};
+const endOf=i=>i.start+i.days*D;
+const av=k=>`<div class="av" style="background:color-mix(in srgb,${k.color} 22%,transparent);color:${k.color}">${I(k.icon)}</div>`;
+function fmt(ms){const m=Math.max(0,Math.ceil(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}d ${h}h`:h?`${h}h ${m%60}min`:`${m}min`}
+const short=ms=>ms>=D?Math.ceil(ms/D)+'d':Math.max(1,Math.ceil(ms/36e5))+'h';
+function theme(){const r=document.documentElement,c=S.cfg;['bad','good','goal','acc'].forEach(k=>r.style.setProperty('--'+k,c[k]));c.theme=='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',c.theme)}
+function cur(i){return Math.min(i.days,Math.max(0,Math.floor((Date.now()-i.start)/D)))}
+function tst(i){const t=i.track,c=cur(i),m=t.marks.length,miss=Array.from({length:c},(_,x)=>x).filter(x=>!t.marks.includes(x)).length,slack=i.days-t.meta-miss,ok=m>=t.meta;
+ return{m,slack,ok,c:ok||slack>0?'var(--good)':slack==0?'#f59e0b':'var(--bad)',txt:ok?'Meta batida':slack<0?'Fora do alvo':slack==0?'No limite':slack+' folga'+(slack>1?'s':'')}}
+const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const due=i=>i.type=='goal'?Date.now()+(i.days-(i.streak||0))*D:endOf(i);
+const boxes=i=>i.days>14?'':`<div class="boxes">${Array.from({length:i.days},(_,x)=>`<span class="bx ${x<(i.streak||0)?'on':''}">${x<(i.streak||0)?I('check'):''}</span>`).join('')}</div>`;
+const cong=(i,k)=>`<div class="card cong">${I('trophy')}<h2>Parabéns, ${esc(k.name)}!</h2><p class="sub">${esc(i.title)}: ${i.days} dia${i.days>1?'s':''} cumprido${i.days>1?'s':''}.</p>${i.reward?`<p class="sub" style="margin-top:6px">${I('gift')} ${esc(i.reward)}</p>`:''}</div>`;
+function info(i){const left=endOf(i)-Date.now(),act=i.status=='active',T=i.track,s=T&&tst(i),G=i.type=='goal';return{left,act,T,s,G,today:!!i.last&&i.last==day(),rdy:act&&(G?(i.streak||0)>=i.days:T?s.ok:left<=0),lost:act&&!!T&&!s.ok&&(left<=0||s.slack<0)}}
+const OFF=[0,100,300,400];
+function buildNav(){const nb=i=>`<button data-n="${i}" onclick="go(${i})" aria-label="${TABS[i][0]}">${I(TABS[i][1])}<span>${TABS[i][0]}</span></button>`;
+ $('#nav').innerHTML=`<span class="ind"></span>`+nb(0)+nb(1)+`<button class="add" onclick="addNew()" aria-label="Nova meta">${I('plus')}</button>`+nb(2)+nb(3);paint()}
+function go(i){tab=i;render();const b=document.querySelector(`nav [data-n="${i}"]`);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function render(){theme();
+ document.querySelectorAll('nav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n==tab));$('nav .ind').style.transform=`translateX(${OFF[tab]}%)`;$('nav .add').setAttribute('aria-label',tab==2?'Novo filho':'Nova meta');
+ $('#app').innerHTML=[vMetas,vMetrics,vKids,vSet][tab]();paint()}
+const addNew=()=>tab==2?kidForm():itemForm();
+const seg=(arr,cur,set)=>`<div class="seg">${arr.map(a=>`<button class="${a[0]==cur?'on':''}" onclick="${set}='${a[0]}';render()">${a[2]?I(a[2]):''}${a[1]}</button>`).join('')}</div>`;
+function vMetas(){
+ const ty=['bad','good','goal'].filter(t=>S.items.some(i=>i.type==t));if(ft!='all'&&!ty.includes(ft))ft='all';
+ const l=S.items.filter(i=>(fs=='active')==(i.status=='active')&&(ft=='all'||i.type==ft)).sort((a,b)=>due(a)-due(b));
+ return `<div class="head"><h1>Combinado</h1><p class="sub">Quem está cumprindo o quê</p></div>`+seg([['active','Ativos'],['done','Encerrados']],fs,'fs')+(ty.length>1?seg([['all','Todos'],...ty.map(t=>[t,nm(t),ico(t)])],ft,'ft'):'')+
+ (l.length?l.map(card).join(''):`<div class="card empty">${I(S.kids.length?'hourglass':'users')}<p>${S.kids.length?'Nenhuma meta aqui ainda.':'Cadastre um filho para começar.'}</p><button class="btn" onclick="${S.kids.length?'itemForm()':'tab=2;render()'}">${I('plus')}${S.kids.length?'Nova meta':'Cadastrar filho'}</button></div>`);
+}
+function card(i){const k=kid(i.kid),{act,T,s,G,today,rdy,lost,left}=info(i),c=!act?'var(--mut)':T?s.c:col(i.type),
+ pct=!act||rdy?100:G?(i.streak||0)/i.days*100:T?s.m/T.meta*100:Math.min(100,(Date.now()-i.start)/(i.days*D)*100),
+ mid=!act?I(i.status=='done'?'check':'x'):rdy?I('check'):lost?I('x'):G?(i.streak||0)+'/'+i.days:T?s.m+'/'+T.meta:short(left),
+ sub=esc(k.name)+(act&&T&&!rdy?' · '+s.txt:i.type!='bad'&&i.reward?' · '+esc(i.reward):'');
+ return `<div class="card item" onclick="sheet('${i.id}')"><div class="ring" style="--c:${c}"><svg viewBox="0 0 60 60"><circle class="tr" cx="30" cy="30" r="25"/><circle class="pg" cx="30" cy="30" r="25" stroke-dasharray="157" stroke-dashoffset="${157*(1-pct/100)}"/></svg><span>${mid}</span></div>
+ <div class="g"><div class="t">${esc(i.title)}</div><div class="sub">${sub}</div>${G&&act?boxes(i):''}</div>
+ ${rdy?`<button class="btn sm" onclick="event.stopPropagation();fin('${i.id}')">${I('check')}Confirmar</button>`:lost?`<button class="btn soft sm" onclick="event.stopPropagation();encerrar('${i.id}')">Encerrar</button>`:G?`<button class="btn sm" style="background:var(--goal)" ${today?'disabled':''} onclick="event.stopPropagation();markToday('${i.id}',event)">${I('check')}${today?'Feito':'Hoje'}</button>`:`<span style="color:${col(i.type)}">${I(ico(i.type))}</span>`}</div>`}
+function sheet(id){const i=S.items.find(x=>x.id==id),k=kid(i.kid),{act,T,s,G,today,rdy,lost,left}=info(i),c=cur(i),st=i.streak||0;
+ const days=G?`<div class="days">${Array.from({length:i.days},(_,x)=>`<button class="dy gl ${x<st?'on':''} ${x==st&&act&&!today?'td':''}" ${act&&(x==st?!today:x==st-1&&today)?'':'disabled'} onclick="goalTap('${id}',${x},event)">${x<st?I('check'):x+1}</button>`).join('')}</div>`:T?`<div class="days">${Array.from({length:i.days},(_,x)=>`<button class="dy ${T.marks.includes(x)?'on':x<c?'miss':''} ${x==c&&act?'td':''}" ${!act||x>c?'disabled':''} onclick="mark('${id}',${x},event)">${x+1}</button>`).join('')}</div>`:'';
+ const main=!act?'':rdy?`<button class="btn" onclick="fin('${id}')">${I('check')}Confirmar</button>`:lost?`<button class="btn soft" onclick="encerrar('${id}')">${I('x')}Encerrar</button>`:
+  i.type=='bad'?`<button class="btn soft" onclick="fin('${id}')">${I('lock-open')}Liberar antes</button>`:
+  i.type=='goal'?`<button class="btn soft" onclick="fail('${id}')">${I('rotate-ccw')}Falhou, reiniciar</button>`:`<button class="btn soft" onclick="encerrar('${id}')">${I('flag-off')}Falhou</button>`;
+ show(`${hd(esc(i.title))}<div class="row" style="margin-bottom:14px">${av(k)}<div class="g"><div class="t">${esc(k.name)}</div><div class="sub">${esc(nm(i.type))}</div></div>${T&&act?`<b style="color:${s.c}">${s.txt}</b>`:''}</div>${G&&rdy?cong(i,k):''}${days}
+ <div class="card" style="margin-bottom:14px"><div class="li" style="padding-top:0">${G?I('flame')+`<span class="g">Sequência</span><b>${st} de ${i.days} dias</b>`:I('timer')+`<span class="g">${act?(left>0?'Faltam '+fmt(left):'Prazo concluído'):'Encerrado'}</span><b>${i.days} dia${i.days>1?'s':''}</b>`}</div>
+ ${T?`<div class="li">${I('square-check')}<span class="g">Marcados</span><b>${s.m} de ${T.meta}</b></div>`:''}${i.fails?`<div class="li">${I('rotate-ccw')}<span class="g">Reinícios</span><b>${i.fails}</b></div>`:''}${i.reward&&i.type!='bad'?`<div class="li">${I('gift')}<span class="g">${esc(i.reward)}</span></div>`:''}</div>
+ <div class="row" style="flex-direction:column;align-items:stretch">${main}<div class="row"><button class="btn soft g" onclick="itemForm('${id}')">${I('pencil')}Editar</button><button class="btn danger g" onclick="del('${id}')">${I('trash-2')}Excluir</button></div></div>`)}
+function fin(id){const i=S.items.find(x=>x.id==id);i.status='done';i.doneAt=Date.now();save();dlg.close();render();confetti(innerWidth/2,innerHeight/3,90)}
+function fail(id){const i=S.items.find(x=>x.id==id);i.fails=(i.fails||0)+1;i.start=Date.now();i.streak=0;i.last=null;save();dlg.close();render()}
+function encerrar(id){const i=S.items.find(x=>x.id==id);i.status='failed';i.fails=(i.fails||0)+1;i.doneAt=Date.now();save();dlg.close();render()}
+function twice(b,t){if(b.dataset.a)return true;b.dataset.a=1;b.innerHTML=I('trash-2')+t;paint();return false}
+function del(id){if(!twice(event.currentTarget,'Toque de novo para excluir'))return;S.items=S.items.filter(x=>x.id!=id);save();dlg.close();render()}
+function delKid(id){if(!twice(event.currentTarget,'Excluir filho e metas?'))return;S.kids=S.kids.filter(k=>k.id!=id);S.items=S.items.filter(i=>i.kid!=id);save();dlg.close();render()}
+function markToday(id,e){const i=S.items.find(a=>a.id==id);if(i.last==day())return;const r=e.currentTarget.getBoundingClientRect();i.streak=(i.streak||0)+1;i.last=day();save();const dn=i.streak>=i.days;if(dlg.open)sheet(id);render();confetti(r.left+r.width/2,r.top+r.height/2,dn?60:30);if(dn){setTimeout(()=>confetti(innerWidth/2,innerHeight/3,110),250);if(!dlg.open)setTimeout(()=>sheet(id),700)}}
+function goalTap(id,x,e){const i=S.items.find(a=>a.id==id);if(x<(i.streak||0)){i.streak--;i.last=null;save();sheet(id);render()}else markToday(id,e)}
+function mark(id,x,e){const i=S.items.find(a=>a.id==id),T=i.track,on=T.marks.includes(x),was=T.marks.length>=T.meta,r=e.currentTarget.getBoundingClientRect();
+ T.marks=on?T.marks.filter(m=>m!=x):[...T.marks,x];save();sheet(id);render();
+ if(!on){confetti(r.left+r.width/2,r.top+r.height/2,30);if(!was&&T.marks.length>=T.meta)setTimeout(()=>confetti(innerWidth/2,innerHeight/3,100),250)}}
+function confetti(x,y,n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';c.width=innerWidth;c.height=innerHeight;(dlg.open?dlg:document.body).appendChild(c);
+ const g=c.getContext('2d'),cs=['#6366f1','#22c55e','#f59e0b','#ef4444','#06b6d4','#ec4899'],P=Array.from({length:n},()=>({x,y,vx:(Math.random()-.5)*11,vy:-Math.random()*11-3,s:5+Math.random()*5,c:cs[Math.random()*6|0],r:Math.random()*6,vr:(Math.random()-.5)*.4}));let f=0;
+ (function a(){g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore()});++f<100?requestAnimationFrame(a):c.remove()})()}
+function vMetrics(){
+ const A=S.items,dn=A.filter(i=>i.status=='done'),by=[...A].sort((a,b)=>b.days-a.days);
+ const L={long:['Mais longos',by,i=>i.days+'d'],short:['Mais curtos',[...by].reverse(),i=>i.days+'d'],hard:['Mais difíceis',A.filter(i=>i.fails).sort((a,b)=>b.fails-a.fails),i=>i.fails+'×'],easy:['Mais fáceis',dn.filter(i=>!i.fails).sort((a,b)=>a.days-b.days),i=>i.days+'d']}[mm];
+ const rows=L[1].slice(0,5).map(i=>`<div class="li"><span style="color:${col(i.type)}">${I(ico(i.type))}</span><span class="g t" style="font-size:15px">${esc(i.title)}<div class="sub" style="font-weight:400">${esc(kid(i.kid).name)}</div></span><b>${L[2](i)}</b></div>`).join('')||'<p class="sub">Sem dados ainda.</p>';
+ const per=S.kids.map(k=>`<div class="li">${av(k)}<span class="g t">${esc(k.name)}</span><b style="color:var(--good)">${dn.filter(i=>i.kid==k.id&&i.type!='bad').length}</b><b style="color:var(--bad)">${A.filter(i=>i.kid==k.id&&i.type=='bad').length}</b></div>`).join('');
+ return `<div class="head"><h1>Métricas</h1><p class="sub">Como a família está indo</p></div>
+ <div class="stats"><div class="card"><b style="color:var(--good)">${dn.filter(i=>i.type!='bad').length}</b><small>metas cumpridas</small></div><div class="card"><b style="color:var(--bad)">${A.filter(i=>i.type=='bad').length}</b><small>${esc(S.cfg.nb)}s</small></div><div class="card"><b>${A.filter(i=>i.status=='active').length}</b><small>em andamento</small></div></div>
+ <div class="seg">${[['long','Longos'],['short','Curtos'],['hard','Difíceis'],['easy','Fáceis']].map(a=>`<button class="${a[0]==mm?'on':''}" onclick="mm='${a[0]}';render()">${a[1]}</button>`).join('')}</div>
+ <div class="card"><h2>${L[0]}</h2>${rows}</div>`+(per?`<div class="card"><h2>Por filho</h2>${per}</div>`:'');
+}
+function vKids(){return `<div class="head"><h1>Filhos</h1><p class="sub">Quem participa</p></div>`+(S.kids.length?S.kids.map(k=>{const a=S.items.filter(i=>i.kid==k.id&&i.status=='active').length;
+ return `<div class="card item" onclick="kidForm('${k.id}')">${av(k)}<div class="g"><div class="t">${esc(k.name)}</div><div class="sub">${a} ativa${a!=1?'s':''}</div></div>${I('chevron-right')}</div>`}).join(''):`<div class="card empty">${I('users')}<p>Nenhum filho cadastrado.</p><button class="btn" onclick="kidForm()">${I('plus')}Cadastrar filho</button></div>`)}
+function vSet(){const c=S.cfg,f=(l,nk,ck,d)=>`<label>${l}</label><div class="pair"><input value="${esc(c[nk])}" onchange="S.cfg.${nk}=this.value.trim()||'${d}';save();render()"><input type="color" value="${c[ck]}" onchange="S.cfg.${ck}=this.value;save();theme()"></div>`;
+ return `<div class="head"><h1>Ajustes</h1><p class="sub">Deixe com a cara da sua casa</p></div><div class="card">${f('Categoria 1 (tempo de castigo)','nb','bad','Castigo')}${f('Categoria 2 (dentro de um período)','ng','good','Desafio')}${f('Categoria 3 (dias seguidos)','no','goal','Objetivo')}
+ <label>Cor de destaque</label><input type="color" value="${c.acc}" onchange="S.cfg.acc=this.value;save();theme()"><label>Tema</label><select style="margin-bottom:0" onchange="S.cfg.theme=this.value;save();theme()">${[['auto','Automático'],['light','Claro'],['dark','Escuro']].map(o=>`<option value="${o[0]}" ${c.theme==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+ <div class="card"><h2>Backup</h2><p class="sub" style="margin-bottom:12px">Os dados ficam só neste aparelho.</p><div class="row"><button class="btn soft sm" onclick="exp()">${I('download')}Exportar</button><button class="btn soft sm" onclick="imp()">${I('upload')}Importar</button></div></div>`}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='combinado-backup.json';a.click()}
+function imp(){const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>f.files[0].text().then(t=>{try{S=Object.assign(S,JSON.parse(t));migrate();render()}catch(e){show(hd('Backup')+'<p class="sub">Arquivo inválido.</p>')}});f.click()}
+const dlg=$('#dlg');dlg.addEventListener('click',e=>{const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
+const hd=t=>`<div class="row sp" style="margin-bottom:14px"><h2 style="margin:0">${t}</h2><button class="btn soft sm" onclick="dlg.close()" aria-label="Fechar">${I('x')}</button></div>`;
+function show(h){dlg.innerHTML=h;if(!dlg.open)dlg.showModal();paint()}
+function pickT(t){selT=t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#tkw').style.display=t=='good'?'block':'none';$('#dl').textContent=t=='goal'?'Dias seguidos':t=='bad'?'Duração (dias)':'Período (dias)';$('#hint').textContent=HINT[t]}
+function tkT(){$('#mw').style.display=$('#tk').checked?'block':'none'}
+function itemForm(eid){if(!S.kids.length){tab=2;render();return}
+ const e=S.items.find(x=>x.id==eid)||{type:'bad',days:7,title:'',reward:'',kid:S.kids[0].id},T=e.track;selT=e.type;
+ show(`${hd(eid?'Editar meta':'Nova meta')}<div class="seg" style="margin-bottom:6px">${['bad','good','goal'].map(t=>`<button data-t="${t}" class="${e.type==t?'on':''}" onclick="pickT('${t}')">${I(ico(t))}${esc(nm(t))}</button>`).join('')}</div><p class="sub" id="hint" style="margin-bottom:14px">${HINT[e.type]}</p>
+ <label>O que é</label><input id="n" value="${esc(e.title)}" placeholder="Ex.: sem TV"><label>Filho</label><select id="k">${S.kids.map(k=>`<option value="${k.id}" ${k.id==e.kid?'selected':''}>${esc(k.name)}</option>`).join('')}</select>
+ <label id="dl">${e.type=='goal'?'Dias seguidos':e.type=='bad'?'Duração (dias)':'Período (dias)'}</label><input id="d" type="number" min="1" value="${e.days}">
+ <div id="tkw" style="display:${e.type=='good'?'block':'none'}"><label class="ck"><input type="checkbox" id="tk" ${T?'checked':''} onchange="tkT()">Marcar dias cumpridos</label><div id="mw" style="display:${T?'block':'none'}"><label>Dias a cumprir dentro do período</label><input id="m" type="number" min="1" value="${T?T.meta:Math.min(4,e.days)}"></div></div>
+ <label>Prêmio (opcional)</label><input id="r" value="${esc(e.reward||'')}" placeholder="Ex.: sorvete"><button class="btn full" onclick="addItem('${eid||''}')">${I(eid?'check':'play')}${eid?'Salvar':'Começar'}</button>`)}
+function addItem(eid){const n=$('#n').value.trim();if(!n){$('#n').focus();return}
+ const days=Math.max(1,+$('#d').value||1),b={type:selT,kid:$('#k').value,title:n,days,reward:$('#r').value.trim()},meta=Math.min(days,Math.max(1,+$('#m').value||1)),tk=selT=='good'&&$('#tk').checked;
+ if(eid){const i=S.items.find(x=>x.id==eid);Object.assign(i,b);if(tk){i.track=i.track||{marks:[]};i.track.meta=meta;i.track.marks=i.track.marks.filter(x=>x<days)}else delete i.track}
+ else S.items.push(Object.assign({id:uid(),start:Date.now(),status:'active',fails:0,streak:0,last:null},b,tk?{track:{meta,marks:[]}}:{}));
+ save();dlg.close();if(!eid){fs='active';tab=0}render()}
+function pickI(n){selI=n;document.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',b.dataset.i==n))}
+function kidForm(id){const k=S.kids.find(x=>x.id==id)||{name:'',icon:'smile',color:'#6366f1'};selI=k.icon;
+ show(`${hd(id?'Editar filho':'Novo filho')}<label>Nome</label><input id="kn" value="${esc(k.name)}"><label>Ícone</label><div class="icons">${AVI.map(n=>`<button data-i="${n}" class="${n==k.icon?'on':''}" onclick="pickI('${n}')" aria-label="${n}">${I(n)}</button>`).join('')}</div>
+ <label>Cor</label><input id="kc" type="color" value="${k.color}"><div class="row">${id?`<button class="btn danger" onclick="delKid('${id}')" aria-label="Excluir">${I('trash-2')}</button>`:''}<button class="btn g" onclick="saveKid('${id||''}')">${I('check')}Salvar</button></div>`)}
+function saveKid(id){const n=$('#kn').value.trim();if(!n){$('#kn').focus();return}const d={name:n,icon:selI,color:$('#kc').value};if(id)Object.assign(S.kids.find(x=>x.id==id),d);else S.kids.push(Object.assign({id:uid()},d));save();dlg.close();render()}
+buildNav();render();setInterval(()=>{if(tab==0&&!dlg.open)render()},60000);
+</script>
+</body>
+</html>
